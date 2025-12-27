@@ -90,9 +90,9 @@ export class WebSocketMock {
           change1m:
             token.priceChange.change1m !== undefined
               ? clamp(
-                  (token.priceChange.change1m || 0) + changePercent * 0.1,
-                  -100,
-                  100
+          (token.priceChange.change1m || 0) + changePercent * 0.1,
+          -100,
+          100
                 )
               : token.priceChange.change1m,
         },

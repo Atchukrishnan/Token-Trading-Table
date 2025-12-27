@@ -36,7 +36,6 @@ export const DisplaySettings = React.memo(({ children }: DisplaySettingsProps) =
         side="bottom" 
         sideOffset={8}
         alignOffset={0}
-        collisionPadding={16}
       >
         <div className="flex flex-col">
           {/* Header */}

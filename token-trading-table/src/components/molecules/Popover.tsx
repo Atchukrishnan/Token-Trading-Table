@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 interface PopoverContextValue {
   open: boolean;
   setOpen: (open: boolean) => void;
-  triggerRef: React.RefObject<HTMLElement>;
+  triggerRef: React.MutableRefObject<HTMLElement | null>;
 }
 
 const PopoverContext = React.createContext<PopoverContextValue | null>(null);
@@ -26,7 +26,7 @@ const usePopoverContext = () => {
  */
 const Popover = ({ children, defaultOpen = false }: { children: React.ReactNode; defaultOpen?: boolean }) => {
   const [open, setOpen] = React.useState(defaultOpen);
-  const triggerRef = React.useRef<HTMLElement>(null);
+  const triggerRef = React.useRef<HTMLElement | null>(null);
 
   return (
     <PopoverContext.Provider value={{ open, setOpen, triggerRef }}>
@@ -44,7 +44,7 @@ const PopoverTrigger = React.forwardRef<
 >(({ asChild, children, className, ...props }, ref) => {
   const { open, setOpen, triggerRef } = usePopoverContext();
 
-  const handleClick = (e: React.MouseEvent) => {
+  const handleClick = (e: React.MouseEvent<HTMLElement>) => {
     setOpen(!open);
     props.onClick?.(e);
   };
@@ -106,7 +106,7 @@ const PopoverContent = React.memo(
       const { open, triggerRef } = usePopoverContext();
       const [position, setPosition] = React.useState({ top: 0, left: 0, width: 0 });
       const [mounted, setMounted] = React.useState(false);
-      const contentRef = React.useRef<HTMLDivElement>(null);
+      const contentRef = React.useRef<HTMLDivElement | null>(null);
 
       // Handle mounting for SSR
       React.useEffect(() => {
@@ -200,7 +200,7 @@ const PopoverContent = React.memo(
             contentRef.current = node;
             if (typeof ref === "function") {
               ref(node);
-            } else if (ref) {
+            } else if (ref && "current" in ref) {
               (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
             }
           }}

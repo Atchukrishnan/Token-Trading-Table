@@ -61,4 +61,4 @@ logs/
 .cache/
 
 # Duplicate directories (if any)
-/token-trading-table/
+# /token-trading-table/ - Removed, no longer needed

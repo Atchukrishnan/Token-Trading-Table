@@ -148,7 +148,6 @@ const Navigation = React.memo(({ activeTab = "Pulse" }: NavigationProps) => {
                 sideOffset={8}
                 align="start"
                 alignOffset={0}
-                collisionPadding={8}
               >
               <div className="space-y-1">
                 {["SOL", "ETH", "BTC", "USDC"].map((curr) => (
@@ -234,7 +233,6 @@ const Navigation = React.memo(({ activeTab = "Pulse" }: NavigationProps) => {
                   side="bottom" 
                   sideOffset={8}
                   alignOffset={0}
-                  collisionPadding={8}
                 >
                 <div className="space-y-3">
                   <div className="flex items-center gap-3">

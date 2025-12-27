@@ -43,7 +43,6 @@ const TokenCard = React.memo(({ token, onTokenClick }: TokenCardProps) => {
   const [priceAnimation, setPriceAnimation] = React.useState<
     "up" | "down" | null
   >(null);
-  const [imageError, setImageError] = React.useState(false);
 
   React.useEffect(() => {
     if (update) {
@@ -55,16 +54,6 @@ const TokenCard = React.memo(({ token, onTokenClick }: TokenCardProps) => {
       }
     }
   }, [update]);
-
-  // Generate gradient class based on token symbol for consistent colors
-  const gradientClass = React.useMemo(() => {
-    const hash = token.symbol.split("").reduce((acc, char) => {
-      return char.charCodeAt(0) + ((acc << 5) - acc);
-    }, 0);
-    const hue1 = Math.abs(hash % 360);
-    const hue2 = (hue1 + 60) % 360;
-    return `bg-gradient-to-br from-[hsl(${hue1},70%,50%)] to-[hsl(${hue2},70%,50%)]`;
-  }, [token.symbol]);
 
   const change1m = token.priceChange.change1m ?? 0;
   const isPositive1m = change1m >= 0;
@@ -93,21 +82,21 @@ const TokenCard = React.memo(({ token, onTokenClick }: TokenCardProps) => {
         {/* Header */}
         <div className="mb-3 flex items-start justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0 flex-1">
-            <div className="h-10 w-10 flex-shrink-0 rounded-full bg-white/10 flex items-center justify-center overflow-hidden relative">
-              {token.imageUrl && !imageError ? (
+            <div className="h-10 w-10 flex-shrink-0 rounded-full bg-white/10 flex items-center justify-center overflow-hidden">
+              {token.imageUrl ? (
                 <img
                   src={token.imageUrl}
                   alt={token.name}
                   className="h-full w-full object-cover"
                   loading="lazy"
-                  onError={() => setImageError(true)}
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).style.display = "none";
+                  }}
                 />
               ) : (
-                <div className={`absolute inset-0 ${gradientClass} flex items-center justify-center`}>
-                  <span className="text-xs font-semibold text-white drop-shadow-sm">
-                    {token.symbol.slice(0, 2).toUpperCase()}
-                  </span>
-                </div>
+                <span className="text-xs font-semibold text-white">
+                  {token.symbol.slice(0, 2).toUpperCase()}
+                </span>
               )}
             </div>
             <div className="min-w-0 flex-1">
@@ -331,15 +320,7 @@ const TokenCard = React.memo(({ token, onTokenClick }: TokenCardProps) => {
                 {truncateAddress(token.address)}
               </button>
             </PopoverTrigger>
-            <PopoverContent 
-              className="w-64" 
-              side="top" 
-              align="start"
-              sideOffset={8}
-              alignOffset={0}
-              collisionPadding={8}
-              onClick={(e) => e.stopPropagation()}
-            >
+            <PopoverContent className="w-64" onClick={(e) => e.stopPropagation()}>
               <div className="space-y-3">
                 <div>
                   <div className="text-xs text-gray-400 mb-1">Token Address</div>

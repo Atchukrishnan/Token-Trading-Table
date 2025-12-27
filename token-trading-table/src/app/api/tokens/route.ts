@@ -12,6 +12,9 @@ import { Token } from "@/types";
  * - Connect to a database
  * - Fetch real token data
  * - Apply pagination, filtering, etc.
+ * 
+ * Route: /api/tokens
+ * Method: GET
  */
 export async function GET(request: Request) {
   try {
