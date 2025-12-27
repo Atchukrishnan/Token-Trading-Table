@@ -1,0 +1,348 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0b0f14;
+  --foreground: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes price-up {
+  0% {
+    background-color: rgba(34, 197, 94, 0.15);
+    border-color: rgba(34, 197, 94, 0.3);
+  }
+  50% {
+    background-color: rgba(34, 197, 94, 0.1);
+    border-color: rgba(34, 197, 94, 0.2);
+  }
+  100% {
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+@keyframes price-down {
+  0% {
+    background-color: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.3);
+  }
+  50% {
+    background-color: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.2);
+  }
+  100% {
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.price-up {
+  animation: price-up 0.4s ease-out;
+}
+
+.price-down {
+  animation: price-down 0.4s ease-out;
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Prevent layout shifts */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Optimize font rendering */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Hide scrollbar but keep functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth dropdown animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes zoom-in {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes zoom-out {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in-from-top {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-from-bottom {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-from-left {
+  from {
+    transform: translateX(-8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-from-right {
+  from {
+    transform: translateX(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ============================================
+   DROPDOWN POSITIONING & ANIMATION FIX
+   ============================================
+   Root cause fix: Remove all parent transforms,
+   use ONLY opacity + translateY animation
+   ============================================ */
+
+/* ============================================
+   STRUCTURAL FIX: Remove ALL parent transforms
+   ============================================ */
+nav,
+header,
+[role="navigation"],
+.container,
+.container > * {
+  transform: none !important;
+  perspective: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Ensure trigger wrappers have proper positioning context */
+.relative.transform-none {
+  position: relative;
+  transform: none !important;
+}
+
+/* Dropdown base - Radix Portal handles positioning */
+/* Tailwind classes handle animation via data-[state=open] */
+[data-radix-popover-content],
+[data-radix-dropdown-menu-content],
+[data-radix-tooltip-content] {
+  isolation: isolate;
+  /* Remove any conflicting transforms */
+  transform: translateY(-6px) !important;
+  opacity: 0;
+}
+
+/* Open state - override with Tailwind classes */
+[data-radix-popover-content][data-state="open"],
+[data-radix-dropdown-menu-content][data-state="open"],
+[data-radix-tooltip-content][data-state="open"] {
+  transform: translateY(0) !important;
+  opacity: 1;
+}
+
+/* Closed state */
+[data-radix-popover-content][data-state="closed"],
+[data-radix-dropdown-menu-content][data-state="closed"],
+[data-radix-tooltip-content][data-state="closed"] {
+  transform: translateY(-6px) !important;
+  opacity: 0;
+}
+
+/* Keyframe for smooth vertical slide down - ONLY vertical movement, NO diagonal */
+@keyframes slide-down-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down-fade-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* Removed - using transition approach above instead */
+
+/* For top-positioned popovers (slide up) */
+@keyframes slide-up-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up-fade-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+[data-side="top"][data-radix-popover-content],
+[data-side="top"][data-radix-dropdown-menu-content],
+[data-side="top"][data-radix-tooltip-content] {
+  transform-origin: bottom center;
+}
+
+[data-side="top"][data-state="open"][data-radix-popover-content],
+[data-side="top"][data-state="open"][data-radix-dropdown-menu-content],
+[data-side="top"][data-state="open"][data-radix-tooltip-content] {
+  animation: slide-up-fade-in 200ms ease-out forwards;
+}
+
+[data-side="top"][data-state="closed"][data-radix-popover-content],
+[data-side="top"][data-state="closed"][data-radix-dropdown-menu-content],
+[data-side="top"][data-state="closed"][data-radix-tooltip-content] {
+  animation: slide-up-fade-out 150ms ease-in forwards;
+}
+
+/* For left/right positioned popovers (horizontal slide) */
+@keyframes slide-horizontal-fade-in {
+  from {
+    opacity: 0;
+    transform: translateX(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-horizontal-fade-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(4px);
+  }
+}
+
+[data-side="left"][data-state="open"][data-radix-popover-content],
+[data-side="left"][data-state="open"][data-radix-dropdown-menu-content] {
+  animation: slide-horizontal-fade-in 200ms ease-out forwards;
+  transform-origin: right center;
+}
+
+[data-side="left"][data-state="closed"][data-radix-popover-content],
+[data-side="left"][data-state="closed"][data-radix-dropdown-menu-content] {
+  animation: slide-horizontal-fade-out 150ms ease-in forwards;
+}
+
+[data-side="right"][data-state="open"][data-radix-popover-content],
+[data-side="right"][data-state="open"][data-radix-dropdown-menu-content] {
+  animation: slide-horizontal-fade-in 200ms ease-out forwards;
+  transform-origin: left center;
+}
+
+[data-side="right"][data-state="closed"][data-radix-popover-content],
+[data-side="right"][data-state="closed"][data-radix-dropdown-menu-content] {
+  animation: slide-horizontal-fade-out 150ms ease-in forwards;
+}
